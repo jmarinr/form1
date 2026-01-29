@@ -5,6 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phoenix Tower - Mantenimiento Preventivo</title>
     <style>
+        :root {
+            --primary: #003366;
+            --primary-light: #004d99;
+            --primary-dark: #002244;
+            --accent: #ff6600;
+            --success: #28a745;
+            --success-light: #d4edda;
+            --warning: #ffc107;
+            --warning-light: #fff3cd;
+            --danger: #dc3545;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --transition: 0.2s ease;
+        }
+        
         * {
             margin: 0;
             padding: 0;
@@ -13,18 +42,20 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: #f8f9fa;
-            color: #212529;
+            background-color: var(--gray-100);
+            color: var(--gray-900);
             line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
         
+        /* ===== HEADER ===== */
         .header {
-            background-color: #003366;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-lg);
         }
         
         .header-top {
@@ -42,88 +73,249 @@
         }
         
         .logo-icon {
-            width: 36px;
-            height: 36px;
-            background-color: #ff6600;
-            border-radius: 4px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent) 0%, #e55a00 100%);
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
         
         .logo-text {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 600;
+            letter-spacing: -0.3px;
         }
         
         .logo-subtext {
             font-size: 11px;
-            opacity: 0.8;
-            margin-top: 2px;
+            opacity: 0.85;
+            margin-top: 1px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .help-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .help-btn:hover {
+            background: rgba(255,255,255,0.25);
         }
         
         .progress-section {
-            padding: 12px 20px;
-            background-color: rgba(0,0,0,0.15);
+            padding: 14px 20px;
+            background: rgba(0,0,0,0.15);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .progress-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .progress-value {
+            font-size: 14px;
+            font-weight: 600;
         }
         
         .progress-bar {
-            height: 6px;
-            background-color: rgba(255,255,255,0.2);
-            border-radius: 3px;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
             overflow: hidden;
         }
         
         .progress-fill {
             height: 100%;
-            background-color: #28a745;
-            transition: width 0.3s ease;
-            width: 0%;
+            background: linear-gradient(90deg, var(--success) 0%, #20c997 100%);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+            position: relative;
         }
         
-        .progress-text {
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .progress-stats {
             display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            margin-top: 6px;
+            gap: 16px;
+            margin-top: 10px;
+            font-size: 11px;
+        }
+        
+        .progress-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
             opacity: 0.9;
         }
         
+        .stat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .stat-dot.complete { background: var(--success); }
+        .stat-dot.na { background: var(--gray-400); }
+        .stat-dot.pending { background: var(--warning); }
+        
+        /* ===== MAIN ===== */
         .main {
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
         }
         
+        /* ===== CARDS ===== */
         .card {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
             margin-bottom: 16px;
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
         }
         
         .card-header {
             padding: 14px 18px;
-            border-bottom: 1px solid #e9ecef;
-            background-color: #f8f9fa;
-            border-radius: 8px 8px 0 0;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
         
         .card-title {
             font-size: 13px;
             font-weight: 600;
-            color: #495057;
+            color: var(--gray-700);
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card-title-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
         }
         
         .card-body {
             padding: 18px;
         }
         
+        /* ===== TOOLTIPS ===== */
+        .tooltip-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .tooltip-trigger {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            border: none;
+            color: var(--gray-600);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: help;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 6px;
+            transition: var(--transition);
+        }
+        
+        .tooltip-trigger:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tooltip-content {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            background: var(--gray-900);
+            color: white;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            line-height: 1.5;
+            width: 240px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .tooltip-content::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--gray-900);
+        }
+        
+        .tooltip-trigger:hover + .tooltip-content,
+        .tooltip-trigger:focus + .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
+        }
+        
+        /* ===== FORM ELEMENTS ===== */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -131,13 +323,11 @@
         }
         
         @media (max-width: 600px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
+            .form-grid { grid-template-columns: 1fr; }
         }
         
         .form-group {
-            margin-bottom: 0;
+            position: relative;
         }
         
         .form-group-full {
@@ -145,41 +335,77 @@
         }
         
         .label {
-            display: block;
+            display: flex;
+            align-items: center;
             font-size: 12px;
             font-weight: 500;
-            color: #6c757d;
+            color: var(--gray-600);
             margin-bottom: 6px;
         }
         
         .required {
-            color: #dc3545;
-            margin-left: 2px;
+            color: var(--danger);
+            margin-left: 3px;
         }
         
         .input, .select, .textarea {
             width: 100%;
-            padding: 10px 12px;
+            padding: 11px 14px;
             font-size: 14px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
-            background-color: #fff;
-            color: #212529;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            background: white;
+            color: var(--gray-900);
             outline: none;
-            transition: border-color 0.15s ease;
+            transition: var(--transition);
             font-family: inherit;
         }
         
+        .input::placeholder {
+            color: var(--gray-500);
+        }
+        
+        .input:hover, .select:hover {
+            border-color: var(--gray-400);
+        }
+        
         .input:focus, .select:focus, .textarea:focus {
-            border-color: #003366;
-            box-shadow: 0 0 0 2px rgba(0,51,102,0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+        
+        .input.error {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+        }
+        
+        .input.success {
+            border-color: var(--success);
+        }
+        
+        .input-hint {
+            font-size: 11px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+        
+        .input-error {
+            font-size: 11px;
+            color: var(--danger);
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .input.error + .input-error {
+            display: block;
         }
         
         .textarea {
             resize: vertical;
-            min-height: 60px;
+            min-height: 70px;
         }
         
+        /* ===== SITE TYPE SELECTOR ===== */
         .site-type-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -187,85 +413,148 @@
         }
         
         .site-type-btn {
-            padding: 16px;
-            border: 2px solid #dee2e6;
-            border-radius: 6px;
-            background-color: #fff;
+            padding: 18px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            background: white;
             cursor: pointer;
             text-align: center;
-            transition: all 0.15s ease;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .site-type-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: var(--transition);
         }
         
         .site-type-btn:hover {
-            border-color: #adb5bd;
+            border-color: var(--gray-300);
+            transform: translateY(-1px);
         }
         
         .site-type-btn.active {
-            border-color: #003366;
-            background-color: #f0f4f8;
+            border-color: var(--primary);
+            background: linear-gradient(to bottom, rgba(0, 51, 102, 0.03), white);
+        }
+        
+        .site-type-btn.active::before {
+            transform: scaleX(1);
+        }
+        
+        .site-type-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            padding: 8px;
+            background: var(--gray-100);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        
+        .site-type-btn.active .site-type-icon {
+            background: rgba(0, 51, 102, 0.1);
+            color: var(--primary);
         }
         
         .site-type-name {
             font-size: 15px;
             font-weight: 600;
-            color: #212529;
+            color: var(--gray-800);
             margin-bottom: 4px;
         }
         
         .site-type-desc {
             font-size: 12px;
-            color: #6c757d;
+            color: var(--gray-500);
         }
         
+        .site-type-count {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 3px 10px;
+            background: var(--gray-100);
+            border-radius: 12px;
+            font-size: 11px;
+            color: var(--gray-600);
+        }
+        
+        .site-type-btn.active .site-type-count {
+            background: rgba(0, 51, 102, 0.1);
+            color: var(--primary);
+        }
+        
+        /* ===== ACTIVITY LIST ===== */
         .activity-list {
-            border: 1px solid #e9ecef;
-            border-radius: 6px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
             overflow: hidden;
         }
         
         .activity-item {
-            border-bottom: 1px solid #e9ecef;
-            background-color: #fff;
+            border-bottom: 1px solid var(--gray-200);
+            background: white;
+            transition: var(--transition);
         }
         
         .activity-item:last-child {
             border-bottom: none;
         }
         
+        .activity-item.complete {
+            background: linear-gradient(to right, var(--success-light), white);
+        }
+        
+        .activity-item.na {
+            background: var(--gray-50);
+        }
+        
         .activity-header {
             display: flex;
             align-items: center;
-            padding: 12px 16px;
+            padding: 14px 16px;
             cursor: pointer;
             gap: 12px;
-            transition: background-color 0.1s ease;
+            transition: var(--transition);
         }
         
         .activity-header:hover {
-            background-color: #f8f9fa;
+            background: var(--gray-50);
         }
         
         .activity-number {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
-            background-color: #e9ecef;
+            background: var(--gray-100);
+            border: 2px solid var(--gray-200);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
-            color: #495057;
+            color: var(--gray-600);
             flex-shrink: 0;
+            transition: var(--transition);
         }
         
         .activity-number.complete {
-            background-color: #28a745;
+            background: var(--success);
+            border-color: var(--success);
             color: white;
         }
         
         .activity-number.na {
-            background-color: #6c757d;
+            background: var(--gray-400);
+            border-color: var(--gray-400);
             color: white;
         }
         
@@ -277,40 +566,51 @@
         .activity-name {
             font-size: 14px;
             font-weight: 500;
-            color: #212529;
+            color: var(--gray-800);
             margin-bottom: 2px;
+            line-height: 1.3;
         }
         
-        .activity-name.disabled {
-            opacity: 0.5;
+        .activity-item.na .activity-name {
+            color: var(--gray-500);
+            text-decoration: line-through;
         }
         
         .activity-location {
             font-size: 12px;
-            color: #6c757d;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
         
-        .activity-status {
+        .activity-badges {
             display: flex;
             align-items: center;
             gap: 6px;
         }
         
-        .status-dot {
-            width: 8px;
-            height: 8px;
+        .photo-badge {
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
-        .status-dot.before {
-            background-color: #17a2b8;
+        .photo-badge.before {
+            background: rgba(23, 162, 184, 0.15);
+            color: #17a2b8;
         }
         
-        .status-dot.after {
-            background-color: #28a745;
+        .photo-badge.after {
+            background: rgba(40, 167, 69, 0.15);
+            color: var(--success);
         }
         
         .activity-arrow {
+            color: var(--gray-400);
             transition: transform 0.2s;
         }
         
@@ -319,107 +619,174 @@
         }
         
         .activity-expanded {
-            padding: 16px;
-            background-color: #f8f9fa;
-            border-top: 1px solid #e9ecef;
+            padding: 16px 16px 20px;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-200);
             display: none;
+            animation: slideDown 0.2s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .activity-expanded.open {
             display: block;
         }
         
+        /* ===== STATUS BUTTONS ===== */
         .status-btn-group {
             display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
+            gap: 10px;
+            margin-bottom: 18px;
         }
         
         .status-btn {
             flex: 1;
-            padding: 10px 16px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
-            background-color: #fff;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            background: white;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: var(--transition);
             font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
         
         .status-btn:hover {
-            background-color: #f8f9fa;
+            border-color: var(--gray-400);
+            transform: translateY(-1px);
         }
         
         .status-btn.active-complete {
-            background-color: #003366;
-            border-color: #003366;
+            background: var(--primary);
+            border-color: var(--primary);
             color: white;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.3);
         }
         
         .status-btn.active-na {
-            background-color: #6c757d;
-            border-color: #6c757d;
+            background: var(--gray-600);
+            border-color: var(--gray-600);
             color: white;
         }
         
+        .status-icon {
+            width: 18px;
+            height: 18px;
+        }
+        
+        /* ===== PHOTO UPLOAD ===== */
         .photo-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        
+        .photo-upload {
+            position: relative;
         }
         
         .photo-label {
             font-size: 11px;
             font-weight: 600;
-            color: #6c757d;
+            color: var(--gray-600);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .photo-required {
+            width: 6px;
+            height: 6px;
+            background: var(--danger);
+            border-radius: 50%;
         }
         
         .photo-box {
-            border: 2px dashed #ced4da;
-            border-radius: 6px;
-            padding: 20px;
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.15s ease;
-            background-color: #fff;
-        }
-        
-        .photo-box:hover {
-            border-color: #adb5bd;
-            background-color: #f8f9fa;
-        }
-        
-        .photo-box.filled {
-            border: 2px solid #28a745;
-            padding: 0;
+            transition: var(--transition);
+            background: white;
+            position: relative;
             overflow: hidden;
         }
         
+        .photo-box:hover {
+            border-color: var(--primary);
+            background: rgba(0, 51, 102, 0.02);
+        }
+        
+        .photo-box.filled {
+            border: 2px solid var(--success);
+            padding: 0;
+        }
+        
+        .photo-box.filled:hover {
+            opacity: 0.9;
+        }
+        
         .photo-icon {
-            width: 32px;
-            height: 32px;
-            margin: 0 auto 8px;
-            opacity: 0.4;
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 10px;
+            color: var(--gray-400);
         }
         
         .photo-text {
-            font-size: 12px;
-            color: #6c757d;
+            font-size: 13px;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        .photo-hint {
+            font-size: 11px;
+            color: var(--gray-500);
+            margin-top: 4px;
         }
         
         .photo-preview {
             width: 100%;
-            height: 100px;
+            height: 110px;
             object-fit: cover;
             display: block;
         }
         
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .photo-box.filled:hover .photo-overlay {
+            opacity: 1;
+        }
+        
+        .photo-overlay-text {
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* ===== SUMMARY ===== */
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -428,78 +795,136 @@
         
         .summary-item {
             text-align: center;
-            padding: 16px;
-            border-radius: 6px;
+            padding: 18px 12px;
+            border-radius: var(--radius-lg);
             border: 1px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .summary-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
         }
         
         .summary-item.complete {
-            border-color: #28a745;
-            background-color: #f8fff8;
+            border-color: #c3e6cb;
+            background: linear-gradient(to bottom, #d4edda, white);
+        }
+        
+        .summary-item.complete::before {
+            background: var(--success);
         }
         
         .summary-item.na {
-            border-color: #6c757d;
-            background-color: #f8f9fa;
+            border-color: var(--gray-300);
+            background: linear-gradient(to bottom, var(--gray-100), white);
+        }
+        
+        .summary-item.na::before {
+            background: var(--gray-500);
         }
         
         .summary-item.pending {
-            border-color: #ffc107;
-            background-color: #fffdf5;
+            border-color: #ffeeba;
+            background: linear-gradient(to bottom, #fff3cd, white);
+        }
+        
+        .summary-item.pending::before {
+            background: var(--warning);
         }
         
         .summary-number {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
             line-height: 1;
         }
         
-        .summary-number.complete { color: #28a745; }
-        .summary-number.na { color: #6c757d; }
+        .summary-number.complete { color: var(--success); }
+        .summary-number.na { color: var(--gray-600); }
         .summary-number.pending { color: #d39e00; }
         
         .summary-label {
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-top: 6px;
+            margin-top: 8px;
         }
         
-        .summary-label.complete { color: #28a745; }
-        .summary-label.na { color: #6c757d; }
+        .summary-label.complete { color: var(--success); }
+        .summary-label.na { color: var(--gray-600); }
         .summary-label.pending { color: #d39e00; }
         
+        /* ===== SUBMIT BUTTON ===== */
         .submit-btn {
             width: 100%;
-            padding: 14px 24px;
-            background-color: #003366;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: var(--radius-lg);
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.15s ease;
+            transition: var(--transition);
             font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.3);
         }
         
         .submit-btn:hover:not(:disabled) {
-            background-color: #002244;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 51, 102, 0.4);
+        }
+        
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
         }
         
         .submit-btn:disabled {
-            background-color: #adb5bd;
+            background: var(--gray-400);
             cursor: not-allowed;
+            box-shadow: none;
         }
         
+        .submit-icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* ===== FOOTER ===== */
         .footer {
             text-align: center;
-            padding: 16px;
-            font-size: 11px;
-            color: #6c757d;
+            padding: 20px;
         }
         
+        .footer-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--warning-light);
+            border: 1px solid #ffeeba;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            color: #856404;
+        }
+        
+        .footer-note-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        
+        /* ===== UTILITIES ===== */
         .input-group {
             display: flex;
             gap: 8px;
@@ -509,47 +934,54 @@
             flex: 1;
         }
         
-        .gps-btn {
-            padding: 10px 14px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
-            background-color: #fff;
+        .icon-btn {
+            padding: 11px 14px;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            background: white;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: var(--transition);
+            color: var(--gray-600);
         }
         
-        .gps-btn:hover {
-            background-color: #f8f9fa;
+        .icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(0, 51, 102, 0.05);
         }
         
         .logo-upload {
             width: 100%;
-            height: 38px;
-            border: 1px dashed #ced4da;
-            border-radius: 4px;
+            height: 42px;
+            border: 1.5px dashed var(--gray-300);
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 12px;
-            color: #6c757d;
-            background-color: #fff;
+            font-size: 13px;
+            color: var(--gray-500);
+            background: white;
+            transition: var(--transition);
+            gap: 6px;
         }
         
         .logo-upload:hover {
-            background-color: #f8f9fa;
-            border-color: #adb5bd;
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(0, 51, 102, 0.02);
         }
         
         .logo-preview {
             width: 100%;
-            height: 38px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
+            height: 42px;
+            border: 1.5px solid var(--gray-300);
+            border-radius: var(--radius-md);
             object-fit: contain;
-            background-color: #fff;
+            background: white;
             padding: 4px;
             cursor: pointer;
         }
@@ -558,12 +990,82 @@
             display: none !important;
         }
         
-        .observations-section, .reason-section {
-            margin-top: 16px;
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--gray-900);
+            color: white;
+            padding: 14px 24px;
+            border-radius: var(--radius-lg);
+            font-size: 14px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            background: var(--success);
+        }
+        
+        .toast.error {
+            background: var(--danger);
+        }
+        
+        /* ===== INFO BANNER ===== */
+        .info-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            background: linear-gradient(to right, rgba(0, 51, 102, 0.05), rgba(0, 51, 102, 0.02));
+            border: 1px solid rgba(0, 51, 102, 0.1);
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+        }
+        
+        .info-banner-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        
+        .info-banner-content {
+            flex: 1;
+        }
+        
+        .info-banner-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 2px;
+        }
+        
+        .info-banner-text {
+            font-size: 12px;
+            color: var(--gray-600);
+            line-height: 1.5;
         }
     </style>
 </head>
 <body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+    
+    <!-- Header -->
     <header class="header">
         <div class="header-top">
             <div class="logo">
@@ -573,33 +1075,91 @@
                     <div class="logo-subtext">Sistema de Mantenimiento Preventivo</div>
                 </div>
             </div>
+            <div class="header-actions">
+                <button class="help-btn" onclick="showHelp()" title="Ayuda">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </button>
+            </div>
         </div>
         <div class="progress-section">
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-header">
+                <span class="progress-label">Progreso del reporte</span>
+                <span class="progress-value"><span id="progressPercent">0</span>%</span>
             </div>
-            <div class="progress-text">
-                <span>Progreso del reporte</span>
-                <span><strong id="progressPercent">0%</strong> (<span id="progressCount">0</span> de <span id="totalCount">30</span> actividades)</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-stats">
+                <div class="progress-stat">
+                    <span class="stat-dot complete"></span>
+                    <span><span id="statsComplete">0</span> completados</span>
+                </div>
+                <div class="progress-stat">
+                    <span class="stat-dot na"></span>
+                    <span><span id="statsNA">0</span> no aplican</span>
+                </div>
+                <div class="progress-stat">
+                    <span class="stat-dot pending"></span>
+                    <span><span id="statsPending">30</span> pendientes</span>
+                </div>
             </div>
         </div>
     </header>
     
     <main class="main">
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <svg class="info-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div class="info-banner-content">
+                <div class="info-banner-title">Instrucciones</div>
+                <div class="info-banner-text">Complete la información del sitio y registre cada actividad con fotos ANTES y DESPUÉS. Las fotografías deben mostrar fecha, hora y coordenadas GPS.</div>
+            </div>
+        </div>
+        
         <!-- Tipo de Sitio -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title">Tipo de Sitio</h2>
+                <h2 class="card-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Tipo de Sitio
+                </h2>
+                <span class="tooltip-wrapper">
+                    <button class="tooltip-trigger" aria-label="Información">?</button>
+                    <span class="tooltip-content">Seleccione el tipo de sitio según la ubicación de la torre. Esto determinará las actividades de mantenimiento aplicables.</span>
+                </span>
             </div>
             <div class="card-body">
                 <div class="site-type-grid">
                     <div class="site-type-btn active" data-type="rawland" onclick="selectSiteType('rawland')">
+                        <div class="site-type-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 21h18M9 21V10l3-7 3 7v11M9 10h6M9 14h6M9 18h6"/>
+                            </svg>
+                        </div>
                         <div class="site-type-name">Rawland</div>
-                        <div class="site-type-desc">Sitio en terreno</div>
+                        <div class="site-type-desc">Torre en terreno propio</div>
+                        <div class="site-type-count">30 actividades</div>
                     </div>
                     <div class="site-type-btn" data-type="rooftop" onclick="selectSiteType('rooftop')">
+                        <div class="site-type-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
+                            </svg>
+                        </div>
                         <div class="site-type-name">Rooftop</div>
-                        <div class="site-type-desc">Sitio en azotea</div>
+                        <div class="site-type-desc">Torre en azotea de edificio</div>
+                        <div class="site-type-count">29 actividades</div>
                     </div>
                 </div>
             </div>
@@ -608,30 +1168,64 @@
         <!-- Información del Sitio -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title">Información del Sitio</h2>
+                <h2 class="card-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                    Información del Sitio
+                </h2>
             </div>
             <div class="card-body">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label class="label">Proveedor<span class="required">*</span></label>
-                        <input type="text" class="input" id="proveedor" placeholder="Nombre del proveedor">
+                        <label class="label">
+                            Proveedor<span class="required">*</span>
+                            <span class="tooltip-wrapper">
+                                <button class="tooltip-trigger" aria-label="Información">?</button>
+                                <span class="tooltip-content">Nombre de la empresa o contratista que realiza el mantenimiento.</span>
+                            </span>
+                        </label>
+                        <input type="text" class="input" id="proveedor" placeholder="Ej: Servicios Torres CR" required>
+                        <div class="input-error">Este campo es requerido</div>
                     </div>
                     <div class="form-group">
                         <label class="label">Logo del Proveedor</label>
-                        <div class="logo-upload" id="logoUpload" onclick="document.getElementById('logoInput').click()">+ Subir logo</div>
-                        <img class="logo-preview hidden" id="logoPreview" onclick="removeLogo()">
+                        <div class="logo-upload" id="logoUpload" onclick="document.getElementById('logoInput').click()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                            Subir logo
+                        </div>
+                        <img class="logo-preview hidden" id="logoPreview" onclick="removeLogo()" title="Clic para eliminar">
                         <input type="file" id="logoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
                     </div>
                     <div class="form-group">
-                        <label class="label">ID Sitio<span class="required">*</span></label>
-                        <input type="text" class="input" id="idSitio" placeholder="Ej: PTI-CR-001">
+                        <label class="label">
+                            ID Sitio<span class="required">*</span>
+                            <span class="tooltip-wrapper">
+                                <button class="tooltip-trigger" aria-label="Información">?</button>
+                                <span class="tooltip-content">Código único del sitio asignado por Phoenix Tower International.</span>
+                            </span>
+                        </label>
+                        <input type="text" class="input" id="idSitio" placeholder="Ej: PTI-CR-001" required>
                     </div>
                     <div class="form-group">
                         <label class="label">Nombre del Sitio<span class="required">*</span></label>
-                        <input type="text" class="input" id="nombreSitio" placeholder="Nombre del sitio">
+                        <input type="text" class="input" id="nombreSitio" placeholder="Ej: San José Centro" required>
                     </div>
                     <div class="form-group form-group-full">
-                        <label class="label">Tipo de Visita<span class="required">*</span></label>
+                        <label class="label">
+                            Tipo de Visita<span class="required">*</span>
+                            <span class="tooltip-wrapper">
+                                <button class="tooltip-trigger" aria-label="Información">?</button>
+                                <span class="tooltip-content">Seleccione el motivo principal de la visita al sitio.</span>
+                            </span>
+                        </label>
                         <select class="select" id="tipoVisita" onchange="handleVisitTypeChange()">
                             <option value="Mantenimiento Preventivo">Mantenimiento Preventivo</option>
                             <option value="Mantenimiento Correctivo">Mantenimiento Correctivo</option>
@@ -639,22 +1233,28 @@
                             <option value="Emergencia">Emergencia</option>
                             <option value="Otro">Otro</option>
                         </select>
-                        <input type="text" class="input hidden" id="otroTipo" placeholder="Especifique el tipo de visita" style="margin-top: 8px;">
+                        <input type="text" class="input hidden" id="otroTipo" placeholder="Especifique el tipo de visita" style="margin-top: 10px;">
                     </div>
                     <div class="form-group">
                         <label class="label">Fecha<span class="required">*</span></label>
-                        <input type="date" class="input" id="fecha">
+                        <input type="date" class="input" id="fecha" required>
                     </div>
                     <div class="form-group">
                         <label class="label">Hora<span class="required">*</span></label>
-                        <input type="time" class="input" id="hora">
+                        <input type="time" class="input" id="hora" required>
                     </div>
                     <div class="form-group form-group-full">
-                        <label class="label">Coordenadas</label>
+                        <label class="label">
+                            Coordenadas GPS
+                            <span class="tooltip-wrapper">
+                                <button class="tooltip-trigger" aria-label="Información">?</button>
+                                <span class="tooltip-content">Presione el botón de ubicación para obtener automáticamente las coordenadas GPS del dispositivo.</span>
+                            </span>
+                        </label>
                         <div class="input-group">
-                            <input type="text" class="input" id="coordenadas" placeholder="Latitud, Longitud">
-                            <button type="button" class="gps-btn" onclick="getLocation()" title="Obtener ubicación GPS">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#495057" stroke-width="2">
+                            <input type="text" class="input" id="coordenadas" placeholder="Latitud, Longitud" readonly>
+                            <button type="button" class="icon-btn" onclick="getLocation()" title="Obtener ubicación GPS">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <circle cx="12" cy="12" r="10"/>
                                     <circle cx="12" cy="12" r="3"/>
                                     <line x1="12" y1="2" x2="12" y2="6"/>
@@ -664,6 +1264,7 @@
                                 </svg>
                             </button>
                         </div>
+                        <div class="input-hint">Clic en el botón para capturar ubicación automáticamente</div>
                     </div>
                     <div class="form-group form-group-full">
                         <label class="label">Dirección</label>
@@ -676,11 +1277,18 @@
         <!-- Trabajos Ejecutados -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title">Trabajos Ejecutados (<span id="activityCount">30</span> actividades)</h2>
+                <h2 class="card-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    Trabajos Ejecutados
+                </h2>
+                <span style="font-size: 13px; color: var(--gray-600);"><span id="activityCount">30</span> actividades</span>
             </div>
             <div style="padding: 12px;">
                 <div class="activity-list" id="activityList">
-                    <!-- Activities will be rendered here -->
+                    <!-- Activities rendered by JS -->
                 </div>
             </div>
         </div>
@@ -688,7 +1296,14 @@
         <!-- Resumen -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title">Resumen</h2>
+                <h2 class="card-title">
+                    <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    Resumen
+                </h2>
             </div>
             <div class="card-body">
                 <div class="summary-grid">
@@ -708,18 +1323,32 @@
             </div>
         </div>
         
-        <!-- Botón Enviar -->
+        <!-- Submit Button -->
         <button type="button" class="submit-btn" id="submitBtn" disabled onclick="generateReport()">
-            Complete todas las actividades (0%)
+            <svg class="submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span id="submitBtnText">Complete todas las actividades (0%)</span>
         </button>
         
+        <!-- Footer Note -->
         <div class="footer">
-            Las fotografías deben mostrar claramente: Fecha, Hora, Coordenadas y Dirección del sitio.
+            <div class="footer-note">
+                <svg class="footer-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Las fotografías deben mostrar claramente: Fecha, Hora, Coordenadas y Dirección</span>
+            </div>
         </div>
     </main>
 
     <script>
-        // Data
+        // ===== DATA =====
         const activitiesData = {
             rawland: [
                 { id: 1, activity: 'Limpieza General del Sitio/Deshierbe', location: 'Esquina 1' },
@@ -786,17 +1415,55 @@
             ]
         };
         
+        // ===== STATE =====
         let currentSiteType = 'rawland';
         let activityStates = {};
         let expandedId = null;
         
-        // Initialize
+        // ===== INIT =====
         document.addEventListener('DOMContentLoaded', function() {
             const now = new Date();
             document.getElementById('fecha').value = now.toISOString().split('T')[0];
             document.getElementById('hora').value = now.toTimeString().slice(0, 5);
             renderActivities();
+            
+            // Add input validation listeners
+            document.querySelectorAll('.input[required]').forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateInput(this);
+                });
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        validateInput(this);
+                    }
+                });
+            });
         });
+        
+        // ===== FUNCTIONS =====
+        function validateInput(input) {
+            if (input.value.trim() === '') {
+                input.classList.add('error');
+                return false;
+            } else {
+                input.classList.remove('error');
+                input.classList.add('success');
+                return true;
+            }
+        }
+        
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        function showHelp() {
+            alert('Sistema de Mantenimiento Preventivo PTI\n\n1. Seleccione el tipo de sitio\n2. Complete la información del sitio\n3. Registre cada actividad con estado y fotos\n4. Genere el reporte al completar todas las actividades\n\nPara soporte: soporte@phoenixtower.com');
+        }
         
         function selectSiteType(type) {
             currentSiteType = type;
@@ -809,6 +1476,7 @@
             
             renderActivities();
             updateProgress();
+            showToast(`Sitio ${type === 'rawland' ? 'Rawland' : 'Rooftop'} seleccionado`, 'success');
         }
         
         function renderActivities() {
@@ -816,7 +1484,6 @@
             const activities = activitiesData[currentSiteType];
             
             document.getElementById('activityCount').textContent = activities.length;
-            document.getElementById('totalCount').textContent = activities.length;
             
             list.innerHTML = activities.map((activity, index) => {
                 const state = activityStates[`${currentSiteType}-${activity.id}`] || {};
@@ -825,76 +1492,97 @@
                 const isExpanded = expandedId === activity.id;
                 
                 return `
-                    <div class="activity-item">
+                    <div class="activity-item ${isComplete ? 'complete' : ''} ${isNA ? 'na' : ''}">
                         <div class="activity-header" onclick="toggleActivity(${activity.id})">
                             <div class="activity-number ${isComplete ? 'complete' : ''} ${isNA ? 'na' : ''}">
                                 ${isComplete ? '✓' : index + 1}
                             </div>
                             <div class="activity-info">
-                                <div class="activity-name ${isNA ? 'disabled' : ''}">${activity.activity}</div>
-                                <div class="activity-location">${activity.location}</div>
+                                <div class="activity-name">${activity.activity}</div>
+                                <div class="activity-location">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    ${activity.location}
+                                </div>
                             </div>
-                            <div class="activity-status">
-                                ${state.photoBefore ? '<span class="status-dot before"></span>' : ''}
-                                ${state.photoAfter ? '<span class="status-dot after"></span>' : ''}
-                                <svg class="activity-arrow ${isExpanded ? 'open' : ''}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c757d" stroke-width="2">
-                                    <polyline points="6 9 12 15 18 9"/>
-                                </svg>
+                            <div class="activity-badges">
+                                ${state.photoBefore ? '<div class="photo-badge before"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>' : ''}
+                                ${state.photoAfter ? '<div class="photo-badge after"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>' : ''}
                             </div>
+                            <svg class="activity-arrow ${isExpanded ? 'open' : ''}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
                         </div>
                         <div class="activity-expanded ${isExpanded ? 'open' : ''}" id="expanded-${activity.id}">
                             <div class="status-btn-group">
-                                <button type="button" class="status-btn ${state.status === 'completado' ? 'active-complete' : ''}" onclick="setStatus(${activity.id}, 'completado')">
-                                    ✓ Completado
+                                <button type="button" class="status-btn ${state.status === 'completado' ? 'active-complete' : ''}" onclick="event.stopPropagation(); setStatus(${activity.id}, 'completado')">
+                                    <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Completado
                                 </button>
-                                <button type="button" class="status-btn ${state.status === 'no_aplica' ? 'active-na' : ''}" onclick="setStatus(${activity.id}, 'no_aplica')">
-                                    ✕ No Aplica
+                                <button type="button" class="status-btn ${state.status === 'no_aplica' ? 'active-na' : ''}" onclick="event.stopPropagation(); setStatus(${activity.id}, 'no_aplica')">
+                                    <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    No Aplica
                                 </button>
                             </div>
                             
                             <div id="photos-${activity.id}" class="${state.status === 'completado' ? '' : 'hidden'}">
                                 <div class="photo-grid">
-                                    <div>
-                                        <div class="photo-label">FOTO ANTES</div>
-                                        <div class="photo-box ${state.photoBefore ? 'filled' : ''}" onclick="${state.photoBefore ? `removePhoto(${activity.id}, 'before')` : `document.getElementById('photo-before-${activity.id}').click()`}">
+                                    <div class="photo-upload">
+                                        <div class="photo-label">
+                                            <span class="photo-required"></span>
+                                            Foto Antes
+                                        </div>
+                                        <div class="photo-box ${state.photoBefore ? 'filled' : ''}" onclick="event.stopPropagation(); ${state.photoBefore ? `removePhoto(${activity.id}, 'before')` : `document.getElementById('photo-before-${activity.id}').click()`}">
                                             ${state.photoBefore ? 
-                                                `<img src="${state.photoBefore}" class="photo-preview">` :
+                                                `<img src="${state.photoBefore}" class="photo-preview">
+                                                <div class="photo-overlay"><span class="photo-overlay-text">Clic para eliminar</span></div>` :
                                                 `<svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                                                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                                                    <polyline points="21 15 16 10 5 21"/>
+                                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                                    <circle cx="12" cy="13" r="4"/>
                                                 </svg>
-                                                <div class="photo-text">Tomar foto</div>`
+                                                <div class="photo-text">Tomar foto</div>
+                                                <div class="photo-hint">o seleccionar archivo</div>`
                                             }
                                         </div>
                                         <input type="file" id="photo-before-${activity.id}" accept="image/*" capture="environment" class="hidden" onchange="handlePhoto(event, ${activity.id}, 'before')">
                                     </div>
-                                    <div>
-                                        <div class="photo-label">FOTO DESPUÉS</div>
-                                        <div class="photo-box ${state.photoAfter ? 'filled' : ''}" onclick="${state.photoAfter ? `removePhoto(${activity.id}, 'after')` : `document.getElementById('photo-after-${activity.id}').click()`}">
+                                    <div class="photo-upload">
+                                        <div class="photo-label">
+                                            <span class="photo-required"></span>
+                                            Foto Después
+                                        </div>
+                                        <div class="photo-box ${state.photoAfter ? 'filled' : ''}" onclick="event.stopPropagation(); ${state.photoAfter ? `removePhoto(${activity.id}, 'after')` : `document.getElementById('photo-after-${activity.id}').click()`}">
                                             ${state.photoAfter ? 
-                                                `<img src="${state.photoAfter}" class="photo-preview">` :
+                                                `<img src="${state.photoAfter}" class="photo-preview">
+                                                <div class="photo-overlay"><span class="photo-overlay-text">Clic para eliminar</span></div>` :
                                                 `<svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                                                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                                                    <polyline points="21 15 16 10 5 21"/>
+                                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                                    <circle cx="12" cy="13" r="4"/>
                                                 </svg>
-                                                <div class="photo-text">Tomar foto</div>`
+                                                <div class="photo-text">Tomar foto</div>
+                                                <div class="photo-hint">o seleccionar archivo</div>`
                                             }
                                         </div>
                                         <input type="file" id="photo-after-${activity.id}" accept="image/*" capture="environment" class="hidden" onchange="handlePhoto(event, ${activity.id}, 'after')">
                                     </div>
                                 </div>
-                                <div class="observations-section">
-                                    <div class="photo-label">OBSERVACIONES</div>
-                                    <textarea class="textarea" id="obs-${activity.id}" placeholder="Ingrese observaciones del trabajo realizado..." onchange="updateObservations(${activity.id})">${state.observations || ''}</textarea>
+                                <div style="margin-top: 4px;">
+                                    <div class="photo-label" style="margin-bottom: 6px;">Observaciones</div>
+                                    <textarea class="textarea" id="obs-${activity.id}" placeholder="Describa el trabajo realizado, materiales utilizados, condiciones encontradas..." onclick="event.stopPropagation()" onchange="updateObservations(${activity.id})">${state.observations || ''}</textarea>
                                 </div>
                             </div>
                             
                             <div id="reason-${activity.id}" class="${state.status === 'no_aplica' ? '' : 'hidden'}">
-                                <div class="reason-section">
-                                    <div class="photo-label">MOTIVO</div>
-                                    <input type="text" class="input" id="reason-input-${activity.id}" placeholder="Indique el motivo por el cual no aplica..." value="${state.naReason || ''}" onchange="updateReason(${activity.id})">
+                                <div style="margin-top: 4px;">
+                                    <div class="photo-label" style="margin-bottom: 6px;">Motivo por el cual no aplica</div>
+                                    <input type="text" class="input" id="reason-input-${activity.id}" placeholder="Ej: No hay malla ciclónica, Luz autónoma instalada..." onclick="event.stopPropagation()" value="${state.naReason || ''}" onchange="updateReason(${activity.id})">
                                 </div>
                             </div>
                         </div>
@@ -918,6 +1606,12 @@
         function handlePhoto(event, id, type) {
             const file = event.target.files[0];
             if (file) {
+                // Check file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast('La imagen es muy grande. Máximo 5MB.', 'error');
+                    return;
+                }
+                
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     const key = `${currentSiteType}-${id}`;
@@ -925,6 +1619,7 @@
                     activityStates[key] = { ...activityStates[key], [field]: e.target.result };
                     renderActivities();
                     updateProgress();
+                    showToast(`Foto ${type === 'before' ? 'ANTES' : 'DESPUÉS'} agregada`, 'success');
                 };
                 reader.readAsDataURL(file);
             }
@@ -965,20 +1660,24 @@
             const progress = Math.round(((completed + na) / total) * 100);
             const pending = total - completed - na;
             
+            // Update UI
             document.getElementById('progressFill').style.width = progress + '%';
-            document.getElementById('progressPercent').textContent = progress + '%';
-            document.getElementById('progressCount').textContent = completed + na;
+            document.getElementById('progressPercent').textContent = progress;
+            document.getElementById('statsComplete').textContent = completed;
+            document.getElementById('statsNA').textContent = na;
+            document.getElementById('statsPending').textContent = pending;
             document.getElementById('completedCount').textContent = completed;
             document.getElementById('naCount').textContent = na;
             document.getElementById('pendingCount').textContent = pending;
             
             const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('submitBtnText');
             if (progress === 100) {
                 btn.disabled = false;
-                btn.textContent = 'Generar Reporte';
+                btnText.textContent = 'Generar Reporte';
             } else {
                 btn.disabled = true;
-                btn.textContent = `Complete todas las actividades (${progress}%)`;
+                btnText.textContent = `Complete todas las actividades (${progress}%)`;
             }
         }
         
@@ -996,6 +1695,7 @@
                     document.getElementById('logoUpload').classList.add('hidden');
                     document.getElementById('logoPreview').src = e.target.result;
                     document.getElementById('logoPreview').classList.remove('hidden');
+                    showToast('Logo agregado', 'success');
                 };
                 reader.readAsDataURL(file);
             }
@@ -1008,21 +1708,58 @@
         }
         
         function getLocation() {
+            const coordInput = document.getElementById('coordenadas');
+            
             if (navigator.geolocation) {
+                coordInput.value = 'Obteniendo ubicación...';
                 navigator.geolocation.getCurrentPosition(
                     function(pos) {
-                        document.getElementById('coordenadas').value = 
-                            pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+                        coordInput.value = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+                        coordInput.classList.add('success');
+                        showToast('Ubicación GPS capturada', 'success');
                     },
-                    function() {
-                        alert('No se pudo obtener la ubicación');
-                    }
+                    function(error) {
+                        coordInput.value = '';
+                        let msg = 'No se pudo obtener la ubicación';
+                        if (error.code === 1) msg = 'Permiso de ubicación denegado';
+                        if (error.code === 2) msg = 'Ubicación no disponible';
+                        if (error.code === 3) msg = 'Tiempo de espera agotado';
+                        showToast(msg, 'error');
+                    },
+                    { enableHighAccuracy: true, timeout: 10000 }
                 );
+            } else {
+                showToast('Geolocalización no soportada', 'error');
             }
         }
         
         function generateReport() {
-            alert('Reporte generado exitosamente');
+            // Validate required fields
+            let isValid = true;
+            document.querySelectorAll('.input[required]').forEach(input => {
+                if (!validateInput(input)) isValid = false;
+            });
+            
+            if (!isValid) {
+                showToast('Complete todos los campos requeridos', 'error');
+                return;
+            }
+            
+            showToast('Reporte generado exitosamente', 'success');
+            
+            // Here you would typically send data to server or generate PDF
+            console.log('Form data:', {
+                siteType: currentSiteType,
+                proveedor: document.getElementById('proveedor').value,
+                idSitio: document.getElementById('idSitio').value,
+                nombreSitio: document.getElementById('nombreSitio').value,
+                tipoVisita: document.getElementById('tipoVisita').value,
+                fecha: document.getElementById('fecha').value,
+                hora: document.getElementById('hora').value,
+                coordenadas: document.getElementById('coordenadas').value,
+                direccion: document.getElementById('direccion').value,
+                activities: activityStates
+            });
         }
     </script>
 </body>
