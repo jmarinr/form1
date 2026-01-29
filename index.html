@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Tower - Mantenimiento Preventivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            line-height: 1.5;
+        }
+        
+        .header {
+            background-color: #003366;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: #ff6600;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .logo-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .logo-subtext {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+        
+        .progress-section {
+            padding: 12px 20px;
+            background-color: rgba(0,0,0,0.15);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #28a745;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-top: 6px;
+            opacity: 0.9;
+        }
+        
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .card-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e9ecef;
+            background-color: #f8f9fa;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-body {
+            padding: 18px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 0;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        
+        .label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #6c757d;
+            margin-bottom: 6px;
+        }
+        
+        .required {
+            color: #dc3545;
+            margin-left: 2px;
+        }
+        
+        .input, .select, .textarea {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background-color: #fff;
+            color: #212529;
+            outline: none;
+            transition: border-color 0.15s ease;
+            font-family: inherit;
+        }
+        
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: #003366;
+            box-shadow: 0 0 0 2px rgba(0,51,102,0.1);
+        }
+        
+        .textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .site-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .site-type-btn {
+            padding: 16px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            background-color: #fff;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+        
+        .site-type-btn:hover {
+            border-color: #adb5bd;
+        }
+        
+        .site-type-btn.active {
+            border-color: #003366;
+            background-color: #f0f4f8;
+        }
+        
+        .site-type-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 4px;
+        }
+        
+        .site-type-desc {
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        .activity-list {
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .activity-item {
+            border-bottom: 1px solid #e9ecef;
+            background-color: #fff;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            gap: 12px;
+            transition: background-color 0.1s ease;
+        }
+        
+        .activity-header:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .activity-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #495057;
+            flex-shrink: 0;
+        }
+        
+        .activity-number.complete {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .activity-number.na {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .activity-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .activity-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #212529;
+            margin-bottom: 2px;
+        }
+        
+        .activity-name.disabled {
+            opacity: 0.5;
+        }
+        
+        .activity-location {
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        .activity-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .status-dot.before {
+            background-color: #17a2b8;
+        }
+        
+        .status-dot.after {
+            background-color: #28a745;
+        }
+        
+        .activity-arrow {
+            transition: transform 0.2s;
+        }
+        
+        .activity-arrow.open {
+            transform: rotate(180deg);
+        }
+        
+        .activity-expanded {
+            padding: 16px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            display: none;
+        }
+        
+        .activity-expanded.open {
+            display: block;
+        }
+        
+        .status-btn-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .status-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background-color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+        
+        .status-btn:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-btn.active-complete {
+            background-color: #003366;
+            border-color: #003366;
+            color: white;
+        }
+        
+        .status-btn.active-na {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            color: white;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .photo-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .photo-box {
+            border: 2px dashed #ced4da;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background-color: #fff;
+        }
+        
+        .photo-box:hover {
+            border-color: #adb5bd;
+            background-color: #f8f9fa;
+        }
+        
+        .photo-box.filled {
+            border: 2px solid #28a745;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .photo-icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto 8px;
+            opacity: 0.4;
+        }
+        
+        .photo-text {
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        .photo-preview {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .summary-item {
+            text-align: center;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid;
+        }
+        
+        .summary-item.complete {
+            border-color: #28a745;
+            background-color: #f8fff8;
+        }
+        
+        .summary-item.na {
+            border-color: #6c757d;
+            background-color: #f8f9fa;
+        }
+        
+        .summary-item.pending {
+            border-color: #ffc107;
+            background-color: #fffdf5;
+        }
+        
+        .summary-number {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .summary-number.complete { color: #28a745; }
+        .summary-number.na { color: #6c757d; }
+        .summary-number.pending { color: #d39e00; }
+        
+        .summary-label {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+        
+        .summary-label.complete { color: #28a745; }
+        .summary-label.na { color: #6c757d; }
+        .summary-label.pending { color: #d39e00; }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            font-family: inherit;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            background-color: #002244;
+        }
+        
+        .submit-btn:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 11px;
+            color: #6c757d;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .input-group .input {
+            flex: 1;
+        }
+        
+        .gps-btn {
+            padding: 10px 14px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background-color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gps-btn:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .logo-upload {
+            width: 100%;
+            height: 38px;
+            border: 1px dashed #ced4da;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            color: #6c757d;
+            background-color: #fff;
+        }
+        
+        .logo-upload:hover {
+            background-color: #f8f9fa;
+            border-color: #adb5bd;
+        }
+        
+        .logo-preview {
+            width: 100%;
+            height: 38px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            object-fit: contain;
+            background-color: #fff;
+            padding: 4px;
+            cursor: pointer;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .observations-section, .reason-section {
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-icon">PTI</div>
+                <div>
+                    <div class="logo-text">Phoenix Tower International</div>
+                    <div class="logo-subtext">Sistema de Mantenimiento Preventivo</div>
+                </div>
+            </div>
+        </div>
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span>Progreso del reporte</span>
+                <span><strong id="progressPercent">0%</strong> (<span id="progressCount">0</span> de <span id="totalCount">30</span> actividades)</span>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main">
+        <!-- Tipo de Sitio -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Tipo de Sitio</h2>
+            </div>
+            <div class="card-body">
+                <div class="site-type-grid">
+                    <div class="site-type-btn active" data-type="rawland" onclick="selectSiteType('rawland')">
+                        <div class="site-type-name">Rawland</div>
+                        <div class="site-type-desc">Sitio en terreno</div>
+                    </div>
+                    <div class="site-type-btn" data-type="rooftop" onclick="selectSiteType('rooftop')">
+                        <div class="site-type-name">Rooftop</div>
+                        <div class="site-type-desc">Sitio en azotea</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Información del Sitio -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Información del Sitio</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="label">Proveedor<span class="required">*</span></label>
+                        <input type="text" class="input" id="proveedor" placeholder="Nombre del proveedor">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">Logo del Proveedor</label>
+                        <div class="logo-upload" id="logoUpload" onclick="document.getElementById('logoInput').click()">+ Subir logo</div>
+                        <img class="logo-preview hidden" id="logoPreview" onclick="removeLogo()">
+                        <input type="file" id="logoInput" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">ID Sitio<span class="required">*</span></label>
+                        <input type="text" class="input" id="idSitio" placeholder="Ej: PTI-CR-001">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">Nombre del Sitio<span class="required">*</span></label>
+                        <input type="text" class="input" id="nombreSitio" placeholder="Nombre del sitio">
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label class="label">Tipo de Visita<span class="required">*</span></label>
+                        <select class="select" id="tipoVisita" onchange="handleVisitTypeChange()">
+                            <option value="Mantenimiento Preventivo">Mantenimiento Preventivo</option>
+                            <option value="Mantenimiento Correctivo">Mantenimiento Correctivo</option>
+                            <option value="Inspección">Inspección</option>
+                            <option value="Emergencia">Emergencia</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                        <input type="text" class="input hidden" id="otroTipo" placeholder="Especifique el tipo de visita" style="margin-top: 8px;">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">Fecha<span class="required">*</span></label>
+                        <input type="date" class="input" id="fecha">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">Hora<span class="required">*</span></label>
+                        <input type="time" class="input" id="hora">
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label class="label">Coordenadas</label>
+                        <div class="input-group">
+                            <input type="text" class="input" id="coordenadas" placeholder="Latitud, Longitud">
+                            <button type="button" class="gps-btn" onclick="getLocation()" title="Obtener ubicación GPS">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#495057" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <line x1="12" y1="2" x2="12" y2="6"/>
+                                    <line x1="12" y1="18" x2="12" y2="22"/>
+                                    <line x1="2" y1="12" x2="6" y2="12"/>
+                                    <line x1="18" y1="12" x2="22" y2="12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label class="label">Dirección</label>
+                        <input type="text" class="input" id="direccion" placeholder="Dirección física del sitio">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trabajos Ejecutados -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Trabajos Ejecutados (<span id="activityCount">30</span> actividades)</h2>
+            </div>
+            <div style="padding: 12px;">
+                <div class="activity-list" id="activityList">
+                    <!-- Activities will be rendered here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resumen -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Resumen</h2>
+            </div>
+            <div class="card-body">
+                <div class="summary-grid">
+                    <div class="summary-item complete">
+                        <div class="summary-number complete" id="completedCount">0</div>
+                        <div class="summary-label complete">Completados</div>
+                    </div>
+                    <div class="summary-item na">
+                        <div class="summary-number na" id="naCount">0</div>
+                        <div class="summary-label na">No Aplica</div>
+                    </div>
+                    <div class="summary-item pending">
+                        <div class="summary-number pending" id="pendingCount">30</div>
+                        <div class="summary-label pending">Pendientes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botón Enviar -->
+        <button type="button" class="submit-btn" id="submitBtn" disabled onclick="generateReport()">
+            Complete todas las actividades (0%)
+        </button>
+        
+        <div class="footer">
+            Las fotografías deben mostrar claramente: Fecha, Hora, Coordenadas y Dirección del sitio.
+        </div>
+    </main>
+
+    <script>
+        // Data
+        const activitiesData = {
+            rawland: [
+                { id: 1, activity: 'Limpieza General del Sitio/Deshierbe', location: 'Esquina 1' },
+                { id: 2, activity: 'Limpieza General del Sitio/Deshierbe', location: 'Esquina 2' },
+                { id: 3, activity: 'Limpieza General del Sitio/Deshierbe', location: 'Esquina 3' },
+                { id: 4, activity: 'Limpieza General del Sitio/Deshierbe', location: 'Esquina 4' },
+                { id: 5, activity: 'Retiro de Maleza', location: 'Sitio General' },
+                { id: 6, activity: 'Aplicación de Herbicida', location: 'Sitio General' },
+                { id: 7, activity: 'Impermeabilización Losa', location: 'Nicho Eléctrico' },
+                { id: 8, activity: 'Engrasado y/o Lubricado de Candado-Chapa', location: 'Acceso' },
+                { id: 9, activity: 'Engrasado y/o Lubricado de Candado', location: 'Nicho Eléctrico' },
+                { id: 10, activity: 'Limpieza General de Nicho', location: 'Nicho Eléctrico' },
+                { id: 11, activity: 'Limpieza de Registros', location: 'Eléctrico' },
+                { id: 12, activity: 'Aplicar Galvanox en Soldadura', location: 'Pierna de Torre' },
+                { id: 13, activity: 'Aplicar Galvanox en Soldadura', location: 'Base de Equipos' },
+                { id: 14, activity: 'Aplicar Galvanox en Soldadura', location: 'Portacablera' },
+                { id: 15, activity: 'Aplicación de Galvanox Esquineros y Portón', location: 'Malla Ciclónica' },
+                { id: 16, activity: 'Aplicar Grasa Penetrox', location: 'Barra de Tierra' },
+                { id: 17, activity: 'Limpieza de Registros', location: 'Sistema de Tierra' },
+                { id: 18, activity: 'Aplicar Pintura en Registros', location: 'Sistema de Tierra' },
+                { id: 19, activity: 'Engrasado y/o Lubricado de Bisagras del Registro', location: 'Sistema de Tierra' },
+                { id: 20, activity: 'Revisión de Controlador de Luces', location: 'Balizamiento' },
+                { id: 21, activity: 'Revisar y/o Cambio de Focos Luces', location: 'Balizamiento' },
+                { id: 22, activity: 'Revisar y/o Cambio de Fotocelda', location: 'Balizamiento' },
+                { id: 23, activity: 'Fijar, Ajustar y/o Cambio de Foco', location: 'Lámpara SubUrbana' },
+                { id: 24, activity: 'Fijar y/o Ajustar Incluye Bajante', location: 'Pararrayo' },
+                { id: 25, activity: 'Prueba Sistema de Tierra', location: 'Medición' },
+                { id: 26, activity: 'Ajuste, Apriete o Fijación de Escalerilla Ascenso', location: 'Escalerilla / Step Bolts' },
+                { id: 27, activity: 'Verificar y/o Ajuste', location: 'Línea de Vida' },
+                { id: 28, activity: 'Verificar Voltaje en QO2 Luces', location: 'Balizamiento' },
+                { id: 29, activity: 'Estado de Extintores', location: 'Sitio General' },
+                { id: 30, activity: 'Estado de Extintores', location: 'Nicho Eléctrico' }
+            ],
+            rooftop: [
+                { id: 1, activity: 'Limpieza General del Sitio', location: 'Esquina 1' },
+                { id: 2, activity: 'Limpieza General del Sitio', location: 'Esquina 2' },
+                { id: 3, activity: 'Limpieza General del Sitio', location: 'Esquina 3' },
+                { id: 4, activity: 'Limpieza General del Sitio', location: 'Esquina 4' },
+                { id: 5, activity: 'Impermeabilización Dados', location: 'Dado 1-2' },
+                { id: 6, activity: 'Impermeabilización Dados', location: 'Dado 3-4' },
+                { id: 7, activity: 'Impermeabilización Base de Equipos', location: 'Equipo 1-2-3' },
+                { id: 8, activity: 'Impermeabilización Dado', location: 'Dado Torre' },
+                { id: 9, activity: 'Engrasado y/o Lubricado de Candado/Chapa', location: 'Acceso' },
+                { id: 10, activity: 'Engrasado y/o Lubricado de Candado', location: 'Nicho Eléctrico' },
+                { id: 11, activity: 'Limpieza General de Nicho', location: 'Nicho Eléctrico' },
+                { id: 12, activity: 'Limpieza de Registros', location: 'Eléctrico' },
+                { id: 13, activity: 'Aplicar Galvanox en Soldadura', location: 'Pierna de Torre' },
+                { id: 14, activity: 'Aplicar Galvanox en Soldadura', location: 'Base de Equipos' },
+                { id: 15, activity: 'Aplicar Galvanox en Soldadura', location: 'Portacablera' },
+                { id: 16, activity: 'Aplicación de Galvanox Esquineros y Portón', location: 'Malla Ciclónica' },
+                { id: 17, activity: 'Aplicar Grasa Penetrox', location: 'Barra de Tierra' },
+                { id: 18, activity: 'Limpieza de Registros', location: 'Sistema de Tierra' },
+                { id: 19, activity: 'Aplicar Pintura en Registros', location: 'Sistema de Tierra' },
+                { id: 20, activity: 'Engrasado y/o Lubricado de Bisagras del Registro', location: 'Sistema de Tierra' },
+                { id: 21, activity: 'Revisión de Controlador de Luces', location: 'Balizamiento' },
+                { id: 22, activity: 'Revisar y/o Cambio de Focos Luces', location: 'Balizamiento' },
+                { id: 23, activity: 'Revisar y/o Cambio de Fotocelda', location: 'Balizamiento' },
+                { id: 24, activity: 'Fijar, Ajustar y/o Cambio de Foco', location: 'Lámpara SubUrbana' },
+                { id: 25, activity: 'Fijar y/o Ajustar Incluye Bajante', location: 'Pararrayo' },
+                { id: 26, activity: 'Prueba Sistema de Tierra', location: 'Medición' },
+                { id: 27, activity: 'Ajuste, Apriete o Fijación de Escalerilla Ascenso', location: 'Escalerilla / Step Bolts' },
+                { id: 28, activity: 'Verificar y/o Ajuste', location: 'Línea de Vida' },
+                { id: 29, activity: 'Verificar Voltaje en QO2 Luces', location: 'Balizamiento' }
+            ]
+        };
+        
+        let currentSiteType = 'rawland';
+        let activityStates = {};
+        let expandedId = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            document.getElementById('fecha').value = now.toISOString().split('T')[0];
+            document.getElementById('hora').value = now.toTimeString().slice(0, 5);
+            renderActivities();
+        });
+        
+        function selectSiteType(type) {
+            currentSiteType = type;
+            activityStates = {};
+            expandedId = null;
+            
+            document.querySelectorAll('.site-type-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.type === type);
+            });
+            
+            renderActivities();
+            updateProgress();
+        }
+        
+        function renderActivities() {
+            const list = document.getElementById('activityList');
+            const activities = activitiesData[currentSiteType];
+            
+            document.getElementById('activityCount').textContent = activities.length;
+            document.getElementById('totalCount').textContent = activities.length;
+            
+            list.innerHTML = activities.map((activity, index) => {
+                const state = activityStates[`${currentSiteType}-${activity.id}`] || {};
+                const isComplete = state.status === 'completado' && state.photoBefore && state.photoAfter;
+                const isNA = state.status === 'no_aplica';
+                const isExpanded = expandedId === activity.id;
+                
+                return `
+                    <div class="activity-item">
+                        <div class="activity-header" onclick="toggleActivity(${activity.id})">
+                            <div class="activity-number ${isComplete ? 'complete' : ''} ${isNA ? 'na' : ''}">
+                                ${isComplete ? '✓' : index + 1}
+                            </div>
+                            <div class="activity-info">
+                                <div class="activity-name ${isNA ? 'disabled' : ''}">${activity.activity}</div>
+                                <div class="activity-location">${activity.location}</div>
+                            </div>
+                            <div class="activity-status">
+                                ${state.photoBefore ? '<span class="status-dot before"></span>' : ''}
+                                ${state.photoAfter ? '<span class="status-dot after"></span>' : ''}
+                                <svg class="activity-arrow ${isExpanded ? 'open' : ''}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c757d" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="activity-expanded ${isExpanded ? 'open' : ''}" id="expanded-${activity.id}">
+                            <div class="status-btn-group">
+                                <button type="button" class="status-btn ${state.status === 'completado' ? 'active-complete' : ''}" onclick="setStatus(${activity.id}, 'completado')">
+                                    ✓ Completado
+                                </button>
+                                <button type="button" class="status-btn ${state.status === 'no_aplica' ? 'active-na' : ''}" onclick="setStatus(${activity.id}, 'no_aplica')">
+                                    ✕ No Aplica
+                                </button>
+                            </div>
+                            
+                            <div id="photos-${activity.id}" class="${state.status === 'completado' ? '' : 'hidden'}">
+                                <div class="photo-grid">
+                                    <div>
+                                        <div class="photo-label">FOTO ANTES</div>
+                                        <div class="photo-box ${state.photoBefore ? 'filled' : ''}" onclick="${state.photoBefore ? `removePhoto(${activity.id}, 'before')` : `document.getElementById('photo-before-${activity.id}').click()`}">
+                                            ${state.photoBefore ? 
+                                                `<img src="${state.photoBefore}" class="photo-preview">` :
+                                                `<svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                    <polyline points="21 15 16 10 5 21"/>
+                                                </svg>
+                                                <div class="photo-text">Tomar foto</div>`
+                                            }
+                                        </div>
+                                        <input type="file" id="photo-before-${activity.id}" accept="image/*" capture="environment" class="hidden" onchange="handlePhoto(event, ${activity.id}, 'before')">
+                                    </div>
+                                    <div>
+                                        <div class="photo-label">FOTO DESPUÉS</div>
+                                        <div class="photo-box ${state.photoAfter ? 'filled' : ''}" onclick="${state.photoAfter ? `removePhoto(${activity.id}, 'after')` : `document.getElementById('photo-after-${activity.id}').click()`}">
+                                            ${state.photoAfter ? 
+                                                `<img src="${state.photoAfter}" class="photo-preview">` :
+                                                `<svg class="photo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                                    <polyline points="21 15 16 10 5 21"/>
+                                                </svg>
+                                                <div class="photo-text">Tomar foto</div>`
+                                            }
+                                        </div>
+                                        <input type="file" id="photo-after-${activity.id}" accept="image/*" capture="environment" class="hidden" onchange="handlePhoto(event, ${activity.id}, 'after')">
+                                    </div>
+                                </div>
+                                <div class="observations-section">
+                                    <div class="photo-label">OBSERVACIONES</div>
+                                    <textarea class="textarea" id="obs-${activity.id}" placeholder="Ingrese observaciones del trabajo realizado..." onchange="updateObservations(${activity.id})">${state.observations || ''}</textarea>
+                                </div>
+                            </div>
+                            
+                            <div id="reason-${activity.id}" class="${state.status === 'no_aplica' ? '' : 'hidden'}">
+                                <div class="reason-section">
+                                    <div class="photo-label">MOTIVO</div>
+                                    <input type="text" class="input" id="reason-input-${activity.id}" placeholder="Indique el motivo por el cual no aplica..." value="${state.naReason || ''}" onchange="updateReason(${activity.id})">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function toggleActivity(id) {
+            expandedId = expandedId === id ? null : id;
+            renderActivities();
+        }
+        
+        function setStatus(id, status) {
+            const key = `${currentSiteType}-${id}`;
+            activityStates[key] = { ...activityStates[key], status };
+            renderActivities();
+            updateProgress();
+        }
+        
+        function handlePhoto(event, id, type) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const key = `${currentSiteType}-${id}`;
+                    const field = type === 'before' ? 'photoBefore' : 'photoAfter';
+                    activityStates[key] = { ...activityStates[key], [field]: e.target.result };
+                    renderActivities();
+                    updateProgress();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function removePhoto(id, type) {
+            const key = `${currentSiteType}-${id}`;
+            const field = type === 'before' ? 'photoBefore' : 'photoAfter';
+            activityStates[key] = { ...activityStates[key], [field]: null };
+            renderActivities();
+            updateProgress();
+        }
+        
+        function updateObservations(id) {
+            const key = `${currentSiteType}-${id}`;
+            const value = document.getElementById(`obs-${id}`).value;
+            activityStates[key] = { ...activityStates[key], observations: value };
+        }
+        
+        function updateReason(id) {
+            const key = `${currentSiteType}-${id}`;
+            const value = document.getElementById(`reason-input-${id}`).value;
+            activityStates[key] = { ...activityStates[key], naReason: value };
+        }
+        
+        function updateProgress() {
+            const activities = activitiesData[currentSiteType];
+            let completed = 0;
+            let na = 0;
+            
+            activities.forEach(a => {
+                const state = activityStates[`${currentSiteType}-${a.id}`] || {};
+                if (state.status === 'completado' && state.photoBefore && state.photoAfter) completed++;
+                if (state.status === 'no_aplica') na++;
+            });
+            
+            const total = activities.length;
+            const progress = Math.round(((completed + na) / total) * 100);
+            const pending = total - completed - na;
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressPercent').textContent = progress + '%';
+            document.getElementById('progressCount').textContent = completed + na;
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('naCount').textContent = na;
+            document.getElementById('pendingCount').textContent = pending;
+            
+            const btn = document.getElementById('submitBtn');
+            if (progress === 100) {
+                btn.disabled = false;
+                btn.textContent = 'Generar Reporte';
+            } else {
+                btn.disabled = true;
+                btn.textContent = `Complete todas las actividades (${progress}%)`;
+            }
+        }
+        
+        function handleVisitTypeChange() {
+            const select = document.getElementById('tipoVisita');
+            const otroInput = document.getElementById('otroTipo');
+            otroInput.classList.toggle('hidden', select.value !== 'Otro');
+        }
+        
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('logoUpload').classList.add('hidden');
+                    document.getElementById('logoPreview').src = e.target.result;
+                    document.getElementById('logoPreview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function removeLogo() {
+            document.getElementById('logoUpload').classList.remove('hidden');
+            document.getElementById('logoPreview').classList.add('hidden');
+            document.getElementById('logoInput').value = '';
+        }
+        
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(pos) {
+                        document.getElementById('coordenadas').value = 
+                            pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+                    },
+                    function() {
+                        alert('No se pudo obtener la ubicación');
+                    }
+                );
+            }
+        }
+        
+        function generateReport() {
+            alert('Reporte generado exitosamente');
+        }
+    </script>
+</body>
+</html>
